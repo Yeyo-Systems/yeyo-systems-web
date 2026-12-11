@@ -49,10 +49,13 @@ Infrastructure (infrastructure/repositories/ + datasources/)
 
 | App | Categoría | Estado | Tecnologías | Descripción |
 |---|---|---|---|---|
-| **Khatu** | Ventas e inventario | `alpha` | Flutter (Android, iOS, Web) | Ventas, depósitos y tiendas; versión especializada en telas (rollo y metro), mermas, cuentas por cobrar/pagar y reportes. |
-| **Cortex** | Educación | `alpha` | Flutter (Android, iOS, Web) | Gestión educativa para colegios (Ley 070), institutos y universidades: boletines, asistencia, padres y alumnos. |
+| **Kubiix** | Ventas e inventario | `production` | Flutter, Supabase | POS e inventario multi-sucursal (telas, peso, unidades); https://kubiix.com |
+| **Cortex** | Educación | `beta` | Flutter | Gestión educativa (Ley 070); no es una app de IA. |
 | **Saberio** | Educación | `alpha` | Flutter | Venta de cursos y contenido educativo en línea. |
-| **Khatu Services** | Servicios | `design` | Flutter | Reservas, atención y cobro para negocios de servicios. Nombre provisional. |
+| **Praxio** | Servicios | `design` | Flutter | Agenda y cobro para profesionales independientes. |
+| **Fluxio** | Pagos y finanzas | `design` | Flutter, Next.js | Pasarela de pagos propia del ecosistema. |
+| **Librix** | Pagos y finanzas | `planned` | Flutter, Next.js | Contabilidad para contadores y apps enlazadas. |
+| **Comunix** | Institucional | `design` | Flutter | OTB y juntas vecinales (agua, asambleas, aportes). |
 | **Penitentiary** | Institucional | `development` | Web | Registros de personas privadas de libertad y del consejo de internos. |
 | **Amateur Things** | Contenido | `alpha` | Flutter | Monetización de contenido para adultos. No se muestra en el sitio (`isListed: false`). |
 

@@ -54,7 +54,7 @@
 
 ## Seguridad (CRÍTICO)
 
-- Nunca credenciales de Supabase, Khatu, Cortex, Saberio ni de otras bases de datos de las apps.
+- Nunca credenciales de Supabase, Kubiix, Cortex, Saberio ni de otras bases de datos de las apps.
 - Nunca secretos con `NEXT_PUBLIC_`; `FIREBASE_ADMIN_*` y `SYNC_API_SECRET` solo en servidor.
 - Firestore:
   - Lectura pública solo de datos públicos agregados.

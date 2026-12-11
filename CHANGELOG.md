@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). P
 
 ## [Unreleased]
 
+### FEATURE
+
+- [FEATURE] YS-26 - Rediseño institucional: tipografía Outfit/DM Sans, sección servicios (`projects@yeyosystems.com`), catálogo Kubiix/Praxio/Fluxio/Librix/Comunix, iconos e i18n es/en por navegador
+
 ## [0.2.0] - 2026-10-28
 
 ### FEATURE
