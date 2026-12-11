@@ -1,11 +1,11 @@
 'use client';
 
 import { useRealtimeApps } from '@/presentation/hooks/useRealtimeApps';
+import { useI18n } from '@/presentation/hooks/useI18n';
 import { formatDownloads } from '@/domain/entities/AppMetric';
 import {
   APP_STAGE_ORDER,
   getAppStage,
-  getStageLabel,
   showsPublicMetrics,
 } from '@/domain/entities/AppProduct';
 
@@ -16,10 +16,11 @@ interface Stat {
 
 export function MetricsBanner() {
   const { appsWithMetrics, isLoading } = useRealtimeApps();
+  const { t } = useI18n();
 
   const stageStats: Stat[] = APP_STAGE_ORDER
     .map((stage) => ({
-      label: getStageLabel(stage),
+      label: t.stage[stage] ?? stage,
       count: appsWithMetrics.filter((app) => getAppStage(app.status) === stage).length,
     }))
     .filter((stat) => stat.count > 0)
@@ -31,7 +32,7 @@ export function MetricsBanner() {
     0
   );
   const usageStats: Stat[] = totalActiveUsers > 0
-    ? [{ label: 'Usuarios activos (30 días)', value: formatDownloads(totalActiveUsers) }]
+    ? [{ label: t.metrics.activeUsers, value: formatDownloads(totalActiveUsers) }]
     : [];
 
   const stats = [...stageStats, ...usageStats];
@@ -40,7 +41,7 @@ export function MetricsBanner() {
     <section aria-labelledby="metrics-heading" className="py-12 bg-surface-muted border-y border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 id="metrics-heading" className="text-center text-xs font-semibold uppercase tracking-wider text-fg mb-8">
-          Estado del ecosistema
+          {t.metrics.title}
         </h2>
 
         <dl className="flex flex-wrap justify-center gap-x-16 gap-y-8">

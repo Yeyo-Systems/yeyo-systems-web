@@ -8,6 +8,9 @@ export const COMPANY_LEGAL_NAME = 'Yeyo Systems S.A.S.';
 export const COMPANY_TAGLINE = 'Multi-Platform Software Ecosystem';
 export const SITE_URL = 'https://yeyosystems.com';
 export const GITHUB_ORG_URL = 'https://github.com/Yeyo-Systems';
+/** Public inbox for custom development inquiries (Resend / domain mailbox). */
+export const PROJECTS_EMAIL = 'projects@yeyosystems.com';
+export const PROJECTS_MAILTO = `mailto:${PROJECTS_EMAIL}`;
 
 export const BRAND_COLORS = {
   smokeLight: '#F8FAFC',
@@ -87,9 +90,10 @@ export const ECOSYSTEM_APPS_IDS = [
   'kubiix',
   'cortex',
   'saberio',
-  'turnia',
-  'veciix',
-  'cobrix',
+  'praxio',
+  'fluxio',
+  'librix',
+  'comunix',
   'penitentiary',
   'amateur-things',
 ] as const;

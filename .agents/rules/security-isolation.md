@@ -17,10 +17,10 @@ de producción de las apps del ecosistema.
 
 | App | Base de Datos | Estado |
 |-----|--------------|--------|
-| **Khatu** | Supabase (PostgreSQL) | 🚫 PROHIBIDO — credenciales nunca aquí |
+| **Kubiix** | Supabase (PostgreSQL) | 🚫 PROHIBIDO — credenciales nunca aquí |
 | **Cortex** | Firebase/PostgreSQL propio | 🚫 PROHIBIDO |
 | **Saberio** | Base de datos propia | 🚫 PROHIBIDO |
-| **Khatu Services** | Supabase | 🚫 PROHIBIDO |
+| **Praxio** | Supabase (previsto) | 🚫 PROHIBIDO |
 
 ---
 
@@ -49,7 +49,7 @@ FIREBASE_ADMIN_PRIVATE_KEY=
 ### 🚫 PROHIBIDO en cualquier archivo de este repo:
 
 ```env
-# ❌ NUNCA — Credenciales de Khatu/Supabase
+# ❌ NUNCA — Credenciales de Kubiix/Supabase
 SUPABASE_URL=
 SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
@@ -68,7 +68,7 @@ KHATU_INTERNAL_SECRET=
 Las apps del ecosistema **empujan** métricas hacia este servidor. Este servidor **no jala** datos.
 
 ```
-Khatu App → POST /api/metrics/sync (con SYNC_API_SECRET) → Firestore public_app_metrics
+Kubiix App → POST /api/metrics/sync (con SYNC_API_SECRET) → Firestore public_app_metrics
 Cortex App → POST /api/metrics/sync (con SYNC_API_SECRET) → Firestore public_app_metrics
 Saberio   → POST /api/metrics/sync (con SYNC_API_SECRET) → Firestore public_app_metrics
                                          ↓
@@ -96,7 +96,7 @@ match /{document=**} {
 
 ## Checklist para Agentes antes de Modificar Infrastructure
 
-- [ ] ¿El cambio agrega credenciales de Khatu, Cortex o Saberio? → **BLOQUEAR**
+- [ ] ¿El cambio agrega credenciales de Kubiix, Cortex o Saberio? → **BLOQUEAR**
 - [ ] ¿El cambio usa `NEXT_PUBLIC_` para variables del Admin SDK? → **BLOQUEAR** (expone server secrets)
 - [ ] ¿El cambio lee directamente de Supabase? → **BLOQUEAR**
 - [ ] ¿El endpoint `/api/metrics/sync` valida el Bearer token? → **REQUERIDO**

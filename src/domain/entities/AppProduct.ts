@@ -23,8 +23,7 @@ export type AppCategory =
   | 'content'
   | 'services'
   | 'institutional'
-  | 'community'
-  | 'payments';
+  | 'finance';
 
 /** Roadmap group shown on the site, derived from the status. */
 export type AppStage = 'production' | 'development' | 'design' | 'planned';
@@ -46,8 +45,10 @@ export interface AppProduct {
   readonly category: AppCategory;
   /** Brand color of the app as `#RRGGBB`; drives the card accent. */
   readonly accentColor: string;
-  /** Public path under `/apps/` for the product icon (png/svg/webp). */
+  /** Public icon under `/apps/…`; when absent the card shows the initial. */
   readonly iconPath?: string;
+  /** Marketing version string when the product is publicly released. */
+  readonly version?: string;
   /** Key capabilities, most relevant first. */
   readonly highlights: ReadonlyArray<string>;
   /** Next planned capabilities. */
@@ -97,8 +98,7 @@ export function getCategoryLabel(category: AppCategory): string {
     content: 'Contenido',
     services: 'Servicios',
     institutional: 'Institucional',
-    community: 'Comunidad',
-    payments: 'Pagos',
+    finance: 'Pagos y finanzas',
   };
   return labels[category];
 }

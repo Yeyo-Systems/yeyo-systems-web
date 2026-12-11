@@ -73,10 +73,11 @@ los tokens no cubren.
 
 ## Tipografía
 
-- **Fuente Principal**: `Inter` (Google Fonts) — cargada via `next/font/google`
-- **Fuente Monospace**: `JetBrains Mono` — para código y métricas numéricas
+- **Display / titulares**: `Outfit` (Google Fonts) — variable CSS `--font-display`, clase `font-display`
+- **Cuerpo**: `DM Sans` (Google Fonts) — variable CSS `--font-body`, token Tailwind `font-sans`
+- **Monospace**: `JetBrains Mono` — código y métricas numéricas
 - **Escala de Tamaños**: Seguir escala Tailwind (text-sm, text-base, text-lg, text-xl, text-2xl, text-3xl, text-4xl, text-5xl)
-- **Pesos**: 400 (regular), 500 (medium), 600 (semibold), 700 (bold)
+- **Pesos**: 400 (regular), 500 (medium), 600 (semibold), 700 (bold), 800 (extrabold en display)
 
 ---
 

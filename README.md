@@ -49,14 +49,15 @@ Infrastructure (infrastructure/repositories/ + datasources/)
 
 | App | Categoría | Estado | Tecnologías | Descripción |
 |---|---|---|---|---|
-| **Kubiix** | Ventas e inventario | `production` | Flutter (Android, iOS, Web) | POS e inventario multi-sucursal en la nube — https://kubiix.com |
-| **Cortex** | Educación | `beta` | Flutter (Android, iOS, Web) | Gestión educativa para colegios (Ley 070), institutos y universidades. |
-| **Saberio** | Educación | `beta` | Flutter | Venta de cursos y contenido educativo en línea. |
-| **Turnia** | Servicios | `design` | Flutter | Agenda, atención y cobro para profesionales de servicios. |
-| **Veciix** | Comunidad | `design` | Flutter | OTBs Bolivia (nombre temporal): agua, asistencia, economía y actividades. |
-| **Cobrix** | Pagos | `planned` | Flutter / Next.js | Pasarela de pagos del ecosistema y para clientes (nombre temporal). |
+| **Kubiix** | Ventas e inventario | `production` | Flutter, Supabase | POS e inventario multi-sucursal (telas, peso, unidades); https://kubiix.com |
+| **Cortex** | Educación | `beta` | Flutter | Gestión educativa (Ley 070); no es una app de IA. |
+| **Saberio** | Educación | `alpha` | Flutter | Venta de cursos y contenido educativo en línea. |
+| **Praxio** | Servicios | `design` | Flutter | Agenda y cobro para profesionales independientes. |
+| **Fluxio** | Pagos y finanzas | `design` | Flutter, Next.js | Pasarela de pagos propia del ecosistema. |
+| **Librix** | Pagos y finanzas | `planned` | Flutter, Next.js | Contabilidad para contadores y apps enlazadas. |
+| **Comunix** | Institucional | `design` | Flutter | OTB y juntas vecinales (agua, asambleas, aportes). |
 | **Penitentiary** | Institucional | `development` | Web | Registros de personas privadas de libertad y del consejo de internos. |
-| **Amateur Things** | Contenido | `beta` | Flutter | Monetización de contenido para adultos. No se muestra en el sitio (`isListed: false`). |
+| **Amateur Things** | Contenido | `alpha` | Flutter | Monetización de contenido para adultos. No se muestra en el sitio (`isListed: false`). |
 
 El catálogo vive en `src/infrastructure/datasources/MockAppDataSource.ts`; las métricas públicas solo se muestran para apps en producción.
 

@@ -63,11 +63,12 @@ Infrastructure (src/infrastructure)
 
 | App | Estado | Descripción |
 |-----|--------|-------------|
-| Kubiix | Producción | POS e inventario multi-sucursal — https://kubiix.com (AISLADO) |
+| Kubiix | Producción | Ventas e inventario (telas, peso, unidades) — Supabase (AISLADO); https://kubiix.com |
 | Cortex | Beta | Gestión educativa, Ley 070 — no es una app de IA (AISLADO) |
-| Saberio | Beta | Venta de cursos y contenido educativo (AISLADO) |
-| Turnia | En diseño | Agenda y cobro para profesionales de servicios (ex Khatu Services) |
-| Veciix | En diseño | OTBs Bolivia: agua, asistencia, economía y actividades (nombre temporal) |
-| Cobrix | Planificada | Pasarela de pagos del ecosistema y para clientes (nombre temporal) |
+| Saberio | Alpha | Venta de cursos y contenido educativo (AISLADO) |
+| Praxio | En diseño | Agenda y cobro para profesionales de servicios |
+| Fluxio | En diseño | Pasarela de pagos propia del ecosistema |
+| Librix | Planificada | Contabilidad para contadores y apps enlazadas |
+| Comunix | En diseño | Gestión de OTB y juntas vecinales (Bolivia) |
 | Penitentiary | En desarrollo | Gestión de información penitenciaria (web) |
-| Amateur Things | Beta | Contenido para adultos — no listado en el sitio |
+| Amateur Things | Alpha | Contenido para adultos — no listado en el sitio |

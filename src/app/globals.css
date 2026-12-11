@@ -45,7 +45,8 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-sans: var(--font-body), 'DM Sans', system-ui, sans-serif;
+  --font-display: var(--font-display), 'Outfit', system-ui, sans-serif;
   --font-mono: var(--font-mono), 'JetBrains Mono', ui-monospace, monospace;
 
   --color-page: var(--page);
@@ -69,7 +70,6 @@
 
   --animate-fade-in: fade-in 0.2s ease-out;
   --animate-scale-in: scale-in 0.2s ease-out;
-  --animate-fade-up: fade-up 0.55s ease-out both;
 }
 
 /* Ambient brand glow behind the hero; strength comes from the theme tokens. */
@@ -132,9 +132,17 @@ body {
   to { opacity: 1; transform: scale(1); }
 }
 
-@keyframes fade-up {
+@keyframes hero-rise {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility animate-hero-rise {
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
