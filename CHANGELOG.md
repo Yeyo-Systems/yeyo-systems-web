@@ -8,6 +8,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). P
 
 - [FEATURE] YS-26 - Rediseño institucional: tipografía Outfit/DM Sans, sección servicios (`projects@yeyosystems.com`), catálogo Kubiix/Praxio/Fluxio/Librix/Comunix, iconos e i18n es/en por navegador
 
+### BUILD
+
+- [BUILD] YS-26 - Next.js 16.4.2 → 16.5.1 (parche de seguridad) + `experimental.agentUpgrade: "security"`
+
 ## [0.2.0] - 2026-10-28
 
 ### FEATURE
