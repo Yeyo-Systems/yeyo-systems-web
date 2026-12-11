@@ -27,10 +27,14 @@ function getAdminApp(): App {
 }
 
 const ALLOWED_APP_IDS = [
-  'khatu',
+  'kubiix',
   'cortex',
   'saberio',
-  'khatu-services',
+  'praxio',
+  'fluxio',
+  'librix',
+  'comunix',
+  'penitentiary',
   'amateur-things',
 ] as const;
 

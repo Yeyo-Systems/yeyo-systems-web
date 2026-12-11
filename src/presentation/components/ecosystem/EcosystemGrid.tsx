@@ -3,14 +3,16 @@
 import { useState } from 'react';
 import { AppCard } from './AppCard';
 import { useRealtimeApps } from '@/presentation/hooks/useRealtimeApps';
+import { useI18n } from '@/presentation/hooks/useI18n';
 import type { AppCategory, AppStatus } from '@/domain/entities/AppProduct';
-import { APP_STATUS_ORDER, getCategoryLabel, getStatusLabel } from '@/domain/entities/AppProduct';
+import { APP_STATUS_ORDER } from '@/domain/entities/AppProduct';
 
 type FilterStatus = 'all' | AppStatus;
 type FilterCategory = 'all' | AppCategory;
 
 export function EcosystemGrid() {
   const { appsWithMetrics, isLoading, error } = useRealtimeApps();
+  const { t } = useI18n();
   const [statusFilter, setStatusFilter] = useState<FilterStatus>('all');
   const [categoryFilter, setCategoryFilter] = useState<FilterCategory>('all');
 
@@ -28,7 +30,7 @@ export function EcosystemGrid() {
   if (error) {
     return (
       <div role="alert" className="text-center py-20">
-        <p className="text-fg">No se pudieron cargar las aplicaciones.</p>
+        <p className="text-fg">{t.ecosystem.loadError}</p>
         <p className="text-xs text-fg-muted mt-1">{error}</p>
       </div>
     );
@@ -41,14 +43,13 @@ export function EcosystemGrid() {
         <div className="text-center mb-12">
           <p className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand/10 border border-brand/20 text-brand-fg text-sm font-medium mb-4">
             <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-live" />
-            Productos Yeyo Systems
+            {t.ecosystem.badge}
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-fg mb-4">
-            Ecosistema de Apps
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-fg mb-4 tracking-tight">
+            {t.ecosystem.title}
           </h2>
           <p className="text-lg text-fg-muted max-w-2xl mx-auto">
-            Productos propios para ventas, educación, servicios e instituciones:
-            lo que ya funciona, lo que estamos construyendo y lo que viene.
+            {t.ecosystem.subtitle}
           </p>
         </div>
 
@@ -67,7 +68,7 @@ export function EcosystemGrid() {
                   }
                 `}
               >
-                {status === 'all' ? 'Todas' : getStatusLabel(status)}
+                {status === 'all' ? t.ecosystem.filterAll : (t.status[status] ?? status)}
               </button>
             ))}
           </div>
@@ -84,7 +85,9 @@ export function EcosystemGrid() {
                     : 'border-line text-fg-muted hover:text-fg hover:border-brand/50'
                 }`}
               >
-                {category === 'all' ? 'Todas las categorías' : getCategoryLabel(category)}
+                {category === 'all'
+                  ? t.ecosystem.filterAllCategories
+                  : (t.category[category] ?? category)}
               </button>
             ))}
           </div>
@@ -102,7 +105,7 @@ export function EcosystemGrid() {
         ) : filteredApps.length === 0 ? (
           <div className="text-center py-20">
             <p className="text-fg-muted text-lg">
-              No hay apps con los filtros seleccionados.
+              {t.ecosystem.empty}
             </p>
           </div>
         ) : (
@@ -115,7 +118,8 @@ export function EcosystemGrid() {
 
         {!isLoading && filteredApps.length > 0 && (
           <p className="text-center text-sm text-fg-muted mt-8">
-            Mostrando {filteredApps.length} de {appsWithMetrics.length} apps
+            {t.ecosystem.showing} {filteredApps.length} {t.ecosystem.of}{' '}
+            {appsWithMetrics.length} {t.ecosystem.apps}
           </p>
         )}
       </div>

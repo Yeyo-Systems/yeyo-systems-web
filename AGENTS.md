@@ -63,9 +63,12 @@ Infrastructure (src/infrastructure)
 
 | App | Estado | Descripción |
 |-----|--------|-------------|
-| Khatu | Alpha | Ventas e inventario (versión telas) — datos en Supabase (AISLADO) |
-| Cortex | Alpha | Gestión educativa, Ley 070 — no es una app de IA (AISLADO) |
+| Kubiix | Producción | Ventas e inventario (telas, peso, unidades) — Supabase (AISLADO); https://kubiix.com |
+| Cortex | Beta | Gestión educativa, Ley 070 — no es una app de IA (AISLADO) |
 | Saberio | Alpha | Venta de cursos y contenido educativo (AISLADO) |
-| Khatu Services | En diseño | Reservas y cobro de servicios (nombre provisional) |
+| Praxio | En diseño | Agenda y cobro para profesionales de servicios |
+| Fluxio | En diseño | Pasarela de pagos propia del ecosistema |
+| Librix | Planificada | Contabilidad para contadores y apps enlazadas |
+| Comunix | En diseño | Gestión de OTB y juntas vecinales (Bolivia) |
 | Penitentiary | En desarrollo | Gestión de información penitenciaria (web) |
 | Amateur Things | Alpha | Contenido para adultos — no listado en el sitio |

@@ -1,18 +1,22 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
-import Image from 'next/image';
+import { DM_Sans, JetBrains_Mono, Outfit } from 'next/font/google';
 import { ThemeProvider } from '@/presentation/theme/ThemeProvider';
-import { ThemeToggle } from '@/presentation/components/ui/ThemeToggle';
+import { I18nProvider } from '@/presentation/i18n/I18nProvider';
+import { SiteHeader } from '@/presentation/components/layout/SiteHeader';
+import { SiteFooter } from '@/presentation/components/layout/SiteFooter';
 import { FirebaseAnalytics } from '@/presentation/components/FirebaseAnalytics';
-import { COMPANY_NAME, GITHUB_ORG_URL, SITE_URL } from '@/shared/constants';
+import { COMPANY_NAME, SITE_URL } from '@/shared/constants';
 import './globals.css';
 
-// ============================================================
-// Tipografía corporativa
-// ============================================================
-const inter = Inter({
+const outfit = Outfit({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-body',
   display: 'swap',
 });
 
@@ -23,9 +27,6 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ['400', '500', '600', '700'],
 });
 
-// ============================================================
-// SEO Metadata
-// ============================================================
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -33,30 +34,32 @@ export const metadata: Metadata = {
     template: '%s | Yeyo Systems',
   },
   description:
-    'Aplicaciones multiplataforma para ventas e inventario, gestión educativa, servicios e instituciones: Khatu, Cortex, Saberio y más.',
+    'Ecosistema de apps multiplataforma y desarrollo a medida con Flutter, Next.js e IA: Kubiix, Cortex, Saberio, Praxio, Fluxio, Librix, Comunix y más. / Multi-platform app ecosystem and custom development with Flutter, Next.js, and AI.',
   keywords: [
     'Flutter',
-    'aplicaciones móviles',
     'Yeyo Systems',
-    'Khatu',
+    'Kubiix',
     'Cortex',
     'Saberio',
-    'Khatu Services',
+    'Praxio',
+    'Fluxio',
+    'Librix',
+    'Comunix',
     'Next.js',
-    'software multiplataforma',
-    'gestión educativa Ley 070',
     'software Bolivia',
+    'custom software development',
   ],
   authors: [{ name: COMPANY_NAME, url: SITE_URL }],
   creator: COMPANY_NAME,
   openGraph: {
     type: 'website',
     locale: 'es_BO',
+    alternateLocale: ['en_US'],
     url: SITE_URL,
     siteName: COMPANY_NAME,
-    title: 'Yeyo Systems — Software Multiplataforma',
+    title: 'Yeyo Systems — Multi-Platform Software',
     description:
-      'Aplicaciones multiplataforma para ventas e inventario, gestión educativa, servicios e instituciones.',
+      'Apps propias y desarrollo a medida / Own apps and custom development with Flutter, Next.js, and AI.',
     images: [
       {
         url: '/brand/og-image.png',
@@ -69,7 +72,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: COMPANY_NAME,
-    description: 'Software multiplataforma con Flutter y Next.js',
+    description: 'Multi-platform software with Flutter, Next.js, and AI',
     images: ['/brand/og-image.png'],
   },
   robots: {
@@ -100,123 +103,16 @@ export default function RootLayout({ children }: RootLayoutProps) {
     <html
       lang="es"
       suppressHydrationWarning
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${outfit.variable} ${dmSans.variable} ${jetbrainsMono.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col antialiased bg-page text-fg">
+      <body className="min-h-full flex flex-col antialiased bg-page text-fg font-sans">
         <ThemeProvider>
-          <FirebaseAnalytics />
-          {/* Navigation */}
-          <header className="sticky top-0 z-40 border-b border-line bg-page/85 backdrop-blur-md">
-            <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-              {/* Logo / Brand */}
-              <a href="#" className="flex items-center gap-3">
-                <div className="w-10 h-10 flex items-center justify-center">
-                  <Image
-                    src="/brand/yeyo-mark.webp"
-                    alt=""
-                    width={40}
-                    height={40}
-                    className="w-full h-full object-contain"
-                    priority
-                  />
-                </div>
-                <div className="flex flex-col">
-                  <span className="font-extrabold text-lg text-fg tracking-tight leading-tight">
-                    Yeyo Systems
-                  </span>
-                  <span className="text-[10px] uppercase font-mono tracking-wider text-fg-muted font-semibold">
-                    Multi-Platform Ecosystem
-                  </span>
-                </div>
-              </a>
-
-              {/* Nav Links */}
-              <div className="hidden md:flex items-center gap-6">
-                <a
-                  href="#ecosystem"
-                  className="text-sm font-medium text-fg-muted hover:text-brand-fg transition-colors duration-200"
-                >
-                  Ecosistema
-                </a>
-                <a
-                  href="#about"
-                  className="text-sm font-medium text-fg-muted hover:text-brand-fg transition-colors duration-200"
-                >
-                  Nosotros
-                </a>
-                <a
-                  href={GITHUB_ORG_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-medium text-fg-muted hover:text-brand-fg transition-colors duration-200"
-                >
-                  GitHub
-                </a>
-              </div>
-
-              {/* Right Actions */}
-              <div className="flex items-center gap-3">
-                <ThemeToggle />
-              </div>
-            </nav>
-          </header>
-
-          {/* Main Content */}
-          <main className="flex-1">{children}</main>
-
-          {/* Footer */}
-          <footer className="border-t border-line py-10 mt-auto bg-surface-muted">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 flex items-center justify-center">
-                    <Image
-                      src="/brand/yeyo-mark.webp"
-                      alt=""
-                      width={36}
-                      height={36}
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-sm font-bold text-fg">
-                      Yeyo Systems
-                    </span>
-                    <span className="text-xs text-fg-muted">
-                      Multi-Platform Ecosystem
-                    </span>
-                  </div>
-                </div>
-
-                <p className="text-xs text-fg-muted text-center">
-                  © 2026 Yeyo Systems. Clean Architecture con Flutter &amp; Next.js.
-                </p>
-
-                <div className="flex items-center gap-5">
-                  <a
-                    href="#ecosystem"
-                    className="text-xs text-fg-muted hover:text-brand-fg transition-colors duration-200"
-                  >
-                    Apps
-                  </a>
-                  <a
-                    href="#about"
-                    className="text-xs text-fg-muted hover:text-brand-fg transition-colors duration-200"
-                  >
-                    Filosofía
-                  </a>
-                  <a
-                    href={GITHUB_ORG_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs text-fg-muted hover:text-brand-fg transition-colors duration-200"
-                  >
-                    GitHub
-                  </a>
-                </div>
-              </div>
-            </div>
-          </footer>
+          <I18nProvider>
+            <FirebaseAnalytics />
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+            <SiteFooter />
+          </I18nProvider>
         </ThemeProvider>
       </body>
     </html>
