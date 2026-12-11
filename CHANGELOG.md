@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). P
 
 ## [Unreleased]
 
+### FEATURE
+
+- [FEATURE] Catálogo actualizado (Kubiix, Turnia, Veciix, Cobrix), iconos de apps, hero renovado y sección de desarrollo Flutter + IA
+
 ## [0.2.0] - 2026-10-28
 
 ### FEATURE

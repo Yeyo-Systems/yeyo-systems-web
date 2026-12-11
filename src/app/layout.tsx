@@ -33,17 +33,20 @@ export const metadata: Metadata = {
     template: '%s | Yeyo Systems',
   },
   description:
-    'Aplicaciones multiplataforma para ventas e inventario, gestión educativa, servicios e instituciones: Khatu, Cortex, Saberio y más.',
+    'Software multiplataforma e IA: Kubiix, Cortex, Saberio y desarrollo a medida con Flutter para empresas e instituciones en Bolivia.',
   keywords: [
     'Flutter',
     'aplicaciones móviles',
     'Yeyo Systems',
-    'Khatu',
+    'Kubiix',
     'Cortex',
     'Saberio',
-    'Khatu Services',
+    'Turnia',
+    'Veciix',
+    'Cobrix',
     'Next.js',
     'software multiplataforma',
+    'desarrollo con IA',
     'gestión educativa Ley 070',
     'software Bolivia',
   ],
@@ -56,7 +59,7 @@ export const metadata: Metadata = {
     siteName: COMPANY_NAME,
     title: 'Yeyo Systems — Software Multiplataforma',
     description:
-      'Aplicaciones multiplataforma para ventas e inventario, gestión educativa, servicios e instituciones.',
+      'Ecosistema de apps y desarrollo a medida con Flutter, Next.js e IA para empresas e instituciones.',
     images: [
       {
         url: '/brand/og-image.png',
@@ -139,6 +142,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
                   Ecosistema
                 </a>
                 <a
+                  href="#services"
+                  className="text-sm font-medium text-fg-muted hover:text-brand-fg transition-colors duration-200"
+                >
+                  Servicios
+                </a>
+                <a
                   href="#about"
                   className="text-sm font-medium text-fg-muted hover:text-brand-fg transition-colors duration-200"
                 >
@@ -198,6 +207,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
                     className="text-xs text-fg-muted hover:text-brand-fg transition-colors duration-200"
                   >
                     Apps
+                  </a>
+                  <a
+                    href="#services"
+                    className="text-xs text-fg-muted hover:text-brand-fg transition-colors duration-200"
+                  >
+                    Servicios
                   </a>
                   <a
                     href="#about"

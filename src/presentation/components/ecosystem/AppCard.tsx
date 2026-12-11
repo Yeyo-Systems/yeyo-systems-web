@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import type { AppProduct, Platform } from '@/domain/entities/AppProduct';
 import {
   getCategoryLabel,
@@ -28,12 +29,14 @@ const PLATFORM_LABELS: Record<Platform, string> = {
 
 export function AppCard({ app }: AppCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [iconFailed, setIconFailed] = useState(false);
   const isActive = isActiveStatus(app.status);
   const metrics = showsPublicMetrics(app) ? app.metrics : undefined;
   const chips = Array.from(
     new Set([...app.stack, ...app.platforms.map((platform) => PLATFORM_LABELS[platform])])
   );
   const accentStyle = { '--app-accent': resolveAccentColor(app.accentColor) } as React.CSSProperties;
+  const showIcon = Boolean(app.iconPath) && !iconFailed;
 
   return (
     <>
@@ -54,13 +57,24 @@ export function AppCard({ app }: AppCardProps) {
           <div
             aria-hidden="true"
             className="
-              w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg
+              w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg overflow-hidden
               text-2xl font-black text-[var(--app-accent)] dark:text-fg
               bg-linear-135 from-[color-mix(in_srgb,var(--app-accent)_13%,transparent)] to-[color-mix(in_srgb,var(--app-accent)_25%,transparent)]
               border border-[color-mix(in_srgb,var(--app-accent)_19%,transparent)]
             "
           >
-            {app.name.charAt(0)}
+            {showIcon && app.iconPath ? (
+              <Image
+                src={app.iconPath}
+                alt=""
+                width={56}
+                height={56}
+                className="w-full h-full object-cover"
+                onError={() => setIconFailed(true)}
+              />
+            ) : (
+              app.name.charAt(0)
+            )}
           </div>
 
           <div className="flex-1 min-w-0">
