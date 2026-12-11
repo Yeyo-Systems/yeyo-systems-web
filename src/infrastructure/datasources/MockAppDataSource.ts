@@ -81,6 +81,7 @@ const CATALOG: AppProduct[] = [
     status: 'alpha',
     category: 'education',
     accentColor: '#0891B2',
+    iconPath: '/apps/saberio.svg',
     highlights: [
       'Cursos en línea de cualquier tema',
       'Venta de cursos y contenido',
@@ -190,6 +191,7 @@ const CATALOG: AppProduct[] = [
     status: 'development',
     category: 'institutional',
     accentColor: '#475569',
+    iconPath: '/apps/penitentiary.svg',
     highlights: [
       'Estado del proceso, condena y fechas de ingreso y salida',
       'Permisos y certificados',

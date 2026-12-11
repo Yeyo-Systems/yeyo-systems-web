@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="Saberio">
+  <rect width="192" height="192" rx="40" fill="#ECFEFF"/>
+  <path d="M48 58c28-14 68-14 96 0v78c-28-12-68-12-96 0V58z" fill="#0891B2"/>
+  <path d="M96 52v90" stroke="#ECFEFF" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="132" cy="72" r="18" fill="#F97316"/>
+  <path d="M126 72h12M132 66v12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+</svg>
