@@ -84,10 +84,12 @@ export const COMPANY_TECH_STACK: ReadonlyArray<TechStackGroup> = [
 ];
 
 export const ECOSYSTEM_APPS_IDS = [
-  'khatu',
+  'kubiix',
   'cortex',
   'saberio',
-  'khatu-services',
+  'turnia',
+  'veciix',
+  'cobrix',
   'penitentiary',
   'amateur-things',
 ] as const;

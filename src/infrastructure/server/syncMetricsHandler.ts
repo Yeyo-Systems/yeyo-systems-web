@@ -27,10 +27,15 @@ function getAdminApp(): App {
 }
 
 const ALLOWED_APP_IDS = [
-  'khatu',
+  'kubiix',
+  'khatu', // legacy id before the Kubiix rename
   'cortex',
   'saberio',
-  'khatu-services',
+  'turnia',
+  'khatu-services', // legacy id before the Turnia rename
+  'veciix',
+  'cobrix',
+  'penitentiary',
   'amateur-things',
 ] as const;
 

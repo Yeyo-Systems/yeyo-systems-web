@@ -47,8 +47,8 @@ export function EcosystemGrid() {
             Ecosistema de Apps
           </h2>
           <p className="text-lg text-fg-muted max-w-2xl mx-auto">
-            Productos propios para ventas, educación, servicios e instituciones:
-            lo que ya funciona, lo que estamos construyendo y lo que viene.
+            Kubiix en producción, Cortex y Saberio en beta, y nuevas líneas para
+            servicios, OTBs, pagos e instituciones.
           </p>
         </div>
 

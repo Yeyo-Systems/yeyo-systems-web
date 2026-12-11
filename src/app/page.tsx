@@ -1,8 +1,9 @@
 import Image from 'next/image';
 import { EcosystemGrid } from '@/presentation/components/ecosystem/EcosystemGrid';
 import { MetricsBanner } from '@/presentation/components/metrics/MetricsBanner';
+import { ServicesSection } from '@/presentation/components/services/ServicesSection';
 import { TechIcon } from '@/presentation/components/ui/TechIcon';
-import { COMPANY_TECH_STACK, GITHUB_ORG_URL } from '@/shared/constants';
+import { COMPANY_TECH_STACK } from '@/shared/constants';
 
 // ============================================================
 // Home Page — Yeyo Systems Corporate Website
@@ -21,40 +22,39 @@ export default function HomePage() {
       {/* =============================================
           HERO SECTION
       ============================================= */}
-      <section className="relative isolate overflow-hidden min-h-[80vh] flex items-center">
+      <section className="relative isolate overflow-hidden min-h-[78vh] flex items-center">
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-hero-glow pointer-events-none" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-40 -z-10 bg-linear-to-t from-page to-transparent pointer-events-none"
+        />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
-          <div className="text-center max-w-4xl mx-auto">
+          <div className="text-center max-w-3xl mx-auto motion-safe:animate-fade-up">
 
             <div className="flex justify-center mb-8">
               <Image
                 src="/brand/logo-light.webp"
-                alt="Yeyo Systems — Multi-Platform Ecosystem"
+                alt="Yeyo Systems"
                 width={840}
                 height={307}
-                className="w-72 sm:w-96 h-auto dark:hidden"
+                className="w-64 sm:w-80 lg:w-[22rem] h-auto dark:hidden"
                 priority
               />
               <Image
                 src="/brand/logo-dark.webp"
-                alt="Yeyo Systems — Multi-Platform Ecosystem"
+                alt="Yeyo Systems"
                 width={840}
                 height={307}
-                className="w-72 sm:w-96 h-auto hidden dark:block"
+                className="w-64 sm:w-80 lg:w-[22rem] h-auto hidden dark:block"
                 priority
               />
             </div>
 
-            <p className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-line bg-surface text-fg-muted text-sm font-medium mb-6">
-              <span aria-hidden="true" className="w-2 h-2 rounded-full bg-live" />
-              Ingeniería de software multiplataforma
-            </p>
-
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black text-fg tracking-tight leading-[1.08] mb-6">
-              Construimos apps que{' '}
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-fg tracking-tight leading-[1.08] mb-5">
+              Software multiplataforma con{' '}
               <span className="relative inline-block">
                 <span className="bg-linear-to-r from-brand via-brand-violet to-brand-light bg-clip-text text-transparent">
-                  transforman
+                  propósito
                 </span>
                 <svg
                   aria-hidden="true"
@@ -77,14 +77,13 @@ export default function HomePage() {
                     strokeLinecap="round"
                   />
                 </svg>
-              </span>{' '}
-              vidas.
+              </span>
+              .
             </h1>
 
-            <p className="text-xl sm:text-2xl text-fg-muted leading-relaxed mb-10 max-w-3xl mx-auto">
-              Yeyo Systems diseña y construye productos de software con{' '}
-              <strong className="text-fg font-semibold">Flutter, Next.js y Clean Architecture</strong>
-              , para Android, iOS, la Web y escritorio (Windows, Linux y macOS).
+            <p className="text-lg sm:text-xl text-fg-muted leading-relaxed mb-10 max-w-2xl mx-auto">
+              Construimos productos propios y apps a medida con Flutter, Next.js e IA,
+              para empresas e instituciones que necesitan calidad y velocidad.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -98,15 +97,13 @@ export default function HomePage() {
                   focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-page
                 "
               >
-                Explorar el ecosistema
+                Ver ecosistema
                 <svg aria-hidden="true" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </a>
               <a
-                href={GITHUB_ORG_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#services"
                 className="
                   inline-flex items-center gap-2 px-8 py-4 rounded-2xl
                   border border-line hover:border-brand/50 bg-surface
@@ -115,34 +112,9 @@ export default function HomePage() {
                   focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-page
                 "
               >
-                <svg aria-hidden="true" className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-                </svg>
-                GitHub Oficial
+                Desarrollo a medida
               </a>
             </div>
-
-            {/* Tech stack */}
-            <dl className="mt-16 grid gap-6 sm:grid-cols-3 text-left sm:text-center">
-              {COMPANY_TECH_STACK.map((group) => (
-                <div key={group.label}>
-                  <dt className="text-xs font-semibold uppercase tracking-wider text-fg-muted mb-3">
-                    {group.label}
-                  </dt>
-                  <dd className="flex flex-wrap gap-2 sm:justify-center">
-                    {group.items.map((item) => (
-                      <span
-                        key={item.name}
-                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface border border-line text-sm font-medium text-fg"
-                      >
-                        <TechIcon icon={item.icon} className="w-4 h-4 text-fg-muted" />
-                        {item.name}
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-              ))}
-            </dl>
           </div>
         </div>
       </section>
@@ -156,6 +128,11 @@ export default function HomePage() {
           ECOSYSTEM GRID
       ============================================= */}
       <EcosystemGrid />
+
+      {/* =============================================
+          SERVICES
+      ============================================= */}
+      <ServicesSection />
 
       {/* =============================================
           ABOUT SECTION
@@ -198,6 +175,27 @@ export default function HomePage() {
               ))}
             </ul>
           </div>
+
+          <dl className="mt-16 grid gap-6 sm:grid-cols-3">
+            {COMPANY_TECH_STACK.map((group) => (
+              <div key={group.label} className="p-5 rounded-2xl bg-surface-muted border border-line">
+                <dt className="text-xs font-semibold uppercase tracking-wider text-fg-muted mb-3">
+                  {group.label}
+                </dt>
+                <dd className="flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <span
+                      key={item.name}
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface border border-line text-sm font-medium text-fg"
+                    >
+                      <TechIcon icon={item.icon} className="w-4 h-4 text-fg-muted" />
+                      {item.name}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
     </>
