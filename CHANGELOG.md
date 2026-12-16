@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). P
 
 ## [Unreleased]
 
+### CHORE
+
+- [CHORE] YS-29 - Agent skills (`ub-mode` + docs/agents) y assets de marca Facebook
+
 ## [0.3.0] - 2026-12-10
 
 ### FEATURE
