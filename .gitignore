@@ -28,6 +28,13 @@
 .idea/
 .cursor/*
 !.cursor/rules/
+!.cursor/rules/**
+!.cursor/skills/
+!.cursor/skills/ub-mode/
+!.cursor/skills/ub-mode/**
+
+# Local IDE skill installs (Matt Pocock, etc.); committed rules stay under .agents/rules/
+.agents/skills/
 
 # debug
 npm-debug.log*

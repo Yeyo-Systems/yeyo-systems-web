@@ -13,6 +13,25 @@ Instrucciones para agentes de IA (Google Antigravity, Cursor, Gemini CLI). Resum
 | Flujo Git/GitHub y CHANGELOG | `.agents/rules/workflow-git-github.md` | `.cursor/rules/workflow-git-github-changelog.mdc` |
 | Verificación manual | `.agents/rules/manual-verification.md` | `.cursor/rules/manual-verification.mdc` |
 
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues (`YS-<N>` = `#N`). See `docs/agents/issue-tracker.md`.
+
+### Domain docs
+
+Single-context. See `docs/agents/domain.md`.
+
+| Skill | Path | When |
+|---|---|---|
+| **ub-mode** | `.cursor/skills/ub-mode/SKILL.md` (+ `YS.md` overrides) | `/ub-mode` or reduced principles; test behavior over implementation |
+| **yeyo-agent-toolkit** | user store / `~/.agents/skills/yeyo-agent-toolkit` | Onboard MCP/skills stack for any Yeyo app |
+| **improve-codebase-architecture** | `.agents/skills/` (local, gitignored) or `~/.agents/skills/` | Periodic deepening scan → HTML report (not every PR) |
+| **codebase-design** / **domain-modeling** / **grilling** | same | Design a module; architecture loop |
+| **diagnosing-bugs** / **wayfinder** | same | Bugs vs seams; multi-session efforts |
+| **frontend-design** / **diagram-design** | `~/.agents/skills/` | UI craft / architecture diagrams |
+
 ## Restricciones críticas
 
 1. Sin orden explícita: no commit, push, PR, merge, despliegue ni cambios en Firebase, secretos, DNS o `master`.
